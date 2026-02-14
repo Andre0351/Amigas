@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi San Valentín 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 10% 10%, #ffe4f0 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, #ffd1e6 0%, transparent 45%),
+      radial-gradient(circle at 50% 80%, #ffeaf4 0%, transparent 45%),
+      linear-gradient(180deg,#ffd6e8,#fff);
+    text-align:center;
+    overflow-x:hidden;
+  }
+
+  h1{
+    font-size:3rem;
+    color:#ff3b8d;
+    margin:40px 10px 10px;
+    text-shadow:0 0 15px rgba(255,59,141,.35);
+  }
+
+  .subtitle{ color:#ff6aa2; margin-bottom:40px; }
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:25px;
+    max-width:900px;
+    margin:0 auto 60px;
+    padding:0 20px;
+  }
+
+  .card{
+    background:#fff;
+    border-radius:25px;
+    padding:25px 20px;
+    box-shadow:0 10px 25px rgba(255,59,141,.25);
+    cursor:pointer;
+    transition:.3s;
+  }
+
+  .card{
+    background:#fff;
+    border-radius:25px;
+    padding:30px 20px;
+    box-shadow:0 10px 25px rgba(255,59,141,.25);
+    cursor:pointer;
+    transition:.3s;
+  }
+
+  .card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 18px 40px rgba(255,59,141,.45);
+  }
+
+  .card h2{ color:#ff3b8d; margin-bottom:10px; }
+  .card p{ color:#666; font-size:.95rem; }
+
+  section{
+    display:none;
+    margin:0px auto;
+    max-width:1100px;
+    padding:20px;
+  }
+
+  section.active{ display:block; }
+
+  .msg{
+    background:#fff;
+    padding:30px 28px;
+    border-radius:25px;
+    box-shadow:0 12px 30px rgba(255,59,141,.25);
+    line-height:1.7;
+    color:#555;
+    max-width:800px;
+    margin:0 auto 30px;
+  }
+
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:18px;
+    padding:10px 10px 30px;
+  }
+
+
+   .gallery img, .gallery video{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:24px;
+    box-shadow:0 10px 25px rgba(255,59,141,.25);
+    transition:.3s;
+    cursor:pointer;
+    background:#fff0f6;
+  }
+
+  .gallery img:hover, .gallery video:hover{
+    transform:scale(1.07);
+    box-shadow:0 18px 40px rgba(255,59,141,.45);
+  }
+
+  .back{
+    margin:10px auto 50px;
+    display:inline-block;
+    background:#ff3b8d;
+    color:#fff;
+    padding:12px 26px;
+    border-radius:30px;
+    text-decoration:none;
+    cursor:pointer;
+    transition:.2s;
+  }
+
+  .back:hover{ background:#ff1f7a; }
+
+  footer{
+    margin:60px 20px;
+    color:#ff3b8d;
+    font-weight:600;
+  }
+
+  .heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:float 8s linear infinite;
+    opacity:.7;
+    pointer-events:none;
+  }
+
+.imagenes-mitad {
+  margin-top: 80px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.imagenes-mitad img {
+  width: 300px;
+  height: auto;
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.oculto{
+  opacity: 0;
+  pointer-events: none;
+  max-height: 0;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: opacity .3s ease, max-height .3s ease;
+}
+
+
+.imagenes-mitad img:hover {
+  transform: scale(1.05);
+}
+
+
+ @keyframes float{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-110vh); opacity:0;}
+  }
+</style>
+</head>
+
+<h1>💖 Mi San Valentín 💖</h1>
+<p class="subtitle">Para Vale y Nata, con todo mi corazón 🌈</p>
+
+<div class="cards" id="menu">
+  <div class="card" onclick="mostrar('vale')">
+
+    <h2>💗 Vale</h2>
+    <p>
+      Esta cartica es para ti, para todo lo que hemos vivido juntas,  
+      para las risas que nadie más entiende,  
+      para los momentos en los que nos acompañamos sin decir nada  
+      y para recordarte que aquí siempre tienes un pedacito de mi corazón ✨💌
+    </p>
+  </div>
+
+  <div class="card" onclick="mostrar('nata')">
+    <h2>💗 Nata</h2>
+    <p>
+      Esto es solo un pedacito de lo muchísimo que te quiero,  
+      de lo importante que eres para mí  
+      y de lo bonito que se siente tenerte en mi vida.  
+      Gracias por ser tú, por estar, por acompañarme siempre 💖🌷
+    </p>
+  </div>
+
+  <div class="card" onclick="mostrar('nosotras')">
+    <h2>💞 Nosotras</h2>
+    <p>
+      Aquí está lo que somos cuando estamos juntas:  
+      risas que duelen de tanto reír,  
+      apoyo cuando el día pesa,  
+      locuras que solo nosotras entendemos  
+      y una amistad que se siente como hogar 🌈🤍
+    </p>
+  </div>
+</div>
+
+<div class="imagenes-mitad" id="decoracion">
+  <img src="img1.png" alt="Nosotras 1">
+  <img src="img2.png" alt="Nosotras 2">
+</div>
+
+<section id="vale">
+  <h2>💗 Con Vale</h2>
+  <p class="msg"> Vale, no sé en qué punto exacto de la vida apareciste tú, pero sí sé que desde que llegaste, mis días tienen otro color. Hay personas que entran a tu vida como si nada, pasan, saludan y se van… pero tú no. Tú te quedaste. Te volviste parte de mis rutinas, de mis pensamientos, de mis momentos felices y también de esos días en los que una no se siente tan fuerte.  
+
+Gracias por cada risa que compartimos, por cada bobada que hicimos juntas sin importar quién mirara, por cada momento en el que simplemente estar a tu lado fue suficiente para sentirme mejor. Gracias por escucharme cuando hablo de más, por entenderme incluso cuando ni yo misma me entiendo, por acompañarme sin juzgarme y por estar ahí cuando más te he necesitado.  
+
+Me encanta nuestra forma de ser juntas: tan naturales, tan reales, tan nosotras. Me encanta que podamos hablar de cosas profundas y al minuto siguiente estarnos riendo de cualquier tontería. Me encanta que no tengamos que fingir nada, que podamos ser tal cual somos, con nuestras virtudes, nuestros defectos, nuestras locuras y nuestras rarezas.  
+
+Eres de esas personas que hacen que los lugares se sientan más vivos, que hacen que los recuerdos se sientan más bonitos, que hacen que la vida se sienta un poquito más ligera. A veces no te lo digo lo suficiente, pero valoro muchísimo tu amistad. Valoro tu tiempo, tu cariño, tu presencia, tu manera de estar para mí incluso cuando no te pido nada.  
+
+Ojalá la vida nos regale muchos más momentos juntas: más fotos improvisadas, más videos tontos, más salidas sin plan, más charlas eternas, más risas que duelan en la barriga, más recuerdos que después podamos mirar con nostalgia bonita. Ojalá podamos seguir creciendo juntas, apoyándonos en lo bueno y en lo malo, celebrando los logros de la otra y acompañándonos en los momentos difíciles.  
+
+Quiero que sepas que aquí tienes a alguien que te quiere genuinamente, que te apoya, que te cuida a su manera y que desea que te vaya increíble en todo lo que sueñes. Gracias por ser tú, por tu forma de querer, por tu energía, por tu luz y por todo lo bonito que aportas a mi vida. Te quiero más de lo que a veces sé expresar, y espero que esta amistad nos dure muchísimos capítulos más de la vida. 💗✨
+</p>
+</p>
+  <div class="gallery">
+    <img src="vale/FOTOVALE.jpeg">
+<video src="vale/VIDEOVALE.mp4" controls></video>
+    <img src="vale/FOTOVALEEEEE.jpeg">
+        <video src="vale/VIDEOVALEE.mp4" controls></video>
+<img src="vale/FOTOVALEE.jpeg">
+<video src="vale/VIDEOVALEEE.mp4" controls></video>
+ <img src="vale/FOTOVALEEEE.jpeg">
+<video src="vale/VIDEOVALEEEE.mp4" controls></video>
+<img src="vale/FOTOVALEEE.jpeg">
+<video src="vale/VIDEOVALEEEEE.mp4" controls></video>
+<video src="vale/VIDEOVALE1.mp4" controls></video>
+  </div>
+  <div class="back" onclick="volver()">Volver 💖</div>
+</section>
+
+<section id="nata">
+  <h2>💗 Con Nata</h2>
+<p class="msg"> Nata, tu amistad llegó a mi vida de una forma tan natural que a veces se me olvida que hubo un tiempo en el que no estabas. Y ahora que estás, no me imagino mis días sin ti, sin nuestras charlas, sin tus palabras, sin tu forma tan bonita de estar presente. Hay personas que llegan y se quedan sin hacer ruido, pero dejan una huella enorme en el corazón, y tú eres una de esas personas para mí.  
+
+Gracias por cada momento en el que me escuchaste sin apurarme, por cada vez que estuviste ahí incluso cuando no sabías exactamente qué decir. Gracias por tu compañía, por tu paciencia, por tu forma tan tranquila de hacer sentir acompañada a la gente. Contigo aprendí que la amistad no siempre es estar hablando todo el tiempo, sino saber que estás ahí aunque estemos en silencio.  
+
+Me gusta que contigo puedo ser yo sin sentirme rara, sin sentir que tengo que esconder partes de mí. Me gusta que me entiendas, que me apoyes, que me recuerdes que no tengo que ser perfecta para merecer cariño. Me gusta saber que, pase lo que pase, tengo en ti a alguien real, sincera y bonita de corazón.  
+
+Valoro mucho cada palabra tuya, cada consejo, cada risa compartida, cada momento pequeño que terminó siendo especial solo porque lo vivimos juntas. Valoro tu forma de querer, tu forma de acompañar, tu forma de estar incluso en los días en los que una no está tan bien. No sabes lo bonito que es sentir que alguien te quiere sin condiciones, sin exigencias, sin máscaras.  
+
+Ojalá esta amistad siga creciendo con el tiempo, que no se pierda con los cambios, que no se debilite con la distancia, que no se apague con los días difíciles. Ojalá sigamos construyendo recuerdos juntas, apoyándonos en lo que venga, celebrando nuestros logros, levantándonos cuando alguna se caiga.  
+
+Quiero que sepas que aquí tienes a alguien que te aprecia muchísimo, que te quiere, que te respeta y que desea que te vaya increíble en todo lo que sueñes. Gracias por ser parte de mi vida, por tu cariño tan sincero y por tu presencia tan bonita. Te quiero un montón, Nata, y me siento muy afortunada de tenerte como amiga. 💖🌷💖</p>
+  <div class="gallery">
+<img src="nata/FOTONATA.jpeg">
+<video src="nata/VIDEONATAAA.mp4" controls></video>
+<img src="nata/FOTONATAAAA.jpeg">
+<video src="nata/VIDEONATA.mp4" controls></video>
+<img src="nata/FOTONATA.jpeg">
+<video src="nata/VIDEONATAA.mp4" controls></video>
+<img src="nata/FOTONATA5.jpg">
+<video src="nata/VIDEONATA3.mp4" controls></video>
+<img src="nata/FOTONATA4.jpg">
+<video src="nata/VIDEONATAAAA.mp4" controls></video>
+<img src="nata/FOTONATA1.jpg">
+<video src="nata/VIDEONATA1.mp4" controls></video>
+<img src="nata/FOTONATA3.jpg">
+</div>
+  <div class="back" onclick="volver()">Volver 💖</div>
+</section>
+
+<section id="nosotras">
+  <h2>💞 Nosotras tres</h2>
+  <p class="msg">Nosotras tres somos la prueba de que las amistades más bonitas no siempre se planean, simplemente se dan. Tres personas diferentes, con formas distintas de ser, de pensar y de sentir, que aun así encontraron un lugar común donde sentirse cómodas, acompañadas y queridas. Juntas somos un equilibrio raro pero bonito, una mezcla de risas, apoyo, locuras y momentos sinceros.  
+
+Me encanta cómo cuando estamos juntas todo se siente más ligero, cómo las preocupaciones pesan menos, cómo las risas salen más fácil, cómo los silencios no incomodan y cómo los momentos simples se vuelven recuerdos que luego atesoramos. Me encanta que podamos ser nosotras mismas sin fingir nada, sin aparentar, sin tener que encajar en algo que no somos.  
+
+Gracias por cada plan improvisado, por cada salida que terminó siendo mejor de lo esperado, por cada foto que captura un momento real, por cada video que luego vemos y nos hace reír otra vez. Gracias por cada conversación que empezó en algo pequeño y terminó tocando cosas importantes. Gracias por cada abrazo, por cada palabra de apoyo, por cada gesto bonito que tal vez parece pequeño, pero se siente enorme en el corazón.  
+
+Con ustedes aprendí que la amistad no es estar siempre de acuerdo, sino saber respetarnos incluso cuando pensamos distinto. Aprendí que no hace falta verse todos los días para sentirse cerca, que no hace falta hablar todo el tiempo para saber que estamos ahí. Aprendí que la amistad también es paciencia, comprensión, apoyo y ganas de cuidar lo que tenemos.  
+
+Ojalá la vida nos regale muchos más momentos juntas: más recuerdos que contar, más risas sin razón, más planes sin organizar, más apoyo cuando alguna lo necesite. Ojalá podamos vernos crecer, cambiar, evolucionar, y aun así seguir eligiéndonos como amigas.  
+
+Prometo cuidar lo que tenemos, valorar cada momento compartido, no dar por sentado lo bonito que es tenerlas en mi vida. Gracias por ser parte de mi historia, por acompañarme en este camino y por hacer que la vida se sienta más bonita cuando estamos juntas. Las quiero con todo mi corazón y deseo que esta amistad nos dure por muchísimo tiempo más. 💖✨🌈 </p>
+  <div class="gallery">
+    <img src="nosotras/FOTOS33333.jpeg">
+<video src="nosotras/VIDEOFOTO3.mp4" controls></video>
+    <img src="nosotras/FOTOS33.jpeg">
+<video src="nosotras/VIDEOFOTO7.mp4" controls></video>
+ <img src="nosotras/FOTOS3.jpeg">
+    <video src="nosotras/VIDEOFOTO1.mp4" controls></video>
+ <img src="nosotras/FOTOS3333.jpeg">
+<video src="nosotras/VIDEOFOTO6.mp4" controls></video>
+ <img src="nosotras/FOTOVALE2.jpeg">
+<video src="nosotras/VIDEOFOTO5.mp4" controls></video>
+<img src="nosotras/FOTOVALE1.jpeg">
+<video src="nosotras/VIDEOFOTO2.mp4" controls></video>
+<img src="nosotras/FOTOS333333.jpeg">
+<video src="nosotras/VIDEOFOTO33.mp4" controls></video>
+<img src="nosotras/FOTOS33.jpeg">
+<img src="nosotras/FOTOS333.jpeg">
+
+  </div>
+  <div class="back" onclick="volver()">Volver 💖</div></section>
+
+<script>
+  function mostrar(id){
+    const menu = document.getElementById("menu");
+    const deco = document.getElementById("decoracion");
+
+    if(menu) menu.classList.add("oculto");
+    if(deco) deco.classList.add("oculto");
+
+    document.querySelectorAll("section").forEach(s => {
+      s.classList.remove("active");
+    });
+
+    const target = document.getElementById(id);
+    if(target) target.classList.add("active");
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function volver(){
+    document.querySelectorAll("section").forEach(s => {
+      s.classList.remove("active");
+    });
+
+    const menu = document.getElementById("menu");
+    const deco = document.getElementById("decoracion");
+
+    if(menu) menu.classList.remove("oculto");
+    if(deco) deco.classList.remove("oculto");
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const icons = ["💖","💗","✨","🌸","💫"];
+
+  function crearCorazon(){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = icons[Math.floor(Math.random()*icons.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (16 + Math.random()*18) + "px";
+    h.style.animationDuration = (6 + Math.random()*6) + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+  }
+  setInterval(crearCorazon,700);
+</script>
+</script>
+</body>
+</html>
